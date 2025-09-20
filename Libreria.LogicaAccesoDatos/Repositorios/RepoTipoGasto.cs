@@ -1,0 +1,42 @@
+﻿using Libreria.LogicaNegocio.Entidades;
+using Libreria.LogicaNegocio.InterfacesRepositorios;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Libreria.LogicaAccesoDatos.Repositorios
+{
+    public class RepoTipoGasto : IRepoTipoGasto
+    {
+        private AplicationDBContext _context;
+        public RepoTipoGasto(AplicationDBContext context)
+        {
+            _context = context;
+        }
+
+        public void Add(TipoGasto nuevo)
+        {
+            _context.TipoGastos.Add(nuevo);
+            _context.SaveChanges();
+        }
+
+        public void Remove(TipoGasto tipoGasto)
+        {
+            _context.TipoGastos.Remove(tipoGasto);
+            _context.SaveChanges();
+        }
+
+        public void Update(TipoGasto tipoGasto)
+        {
+            _context.TipoGastos.Update(tipoGasto);
+            _context.SaveChanges();
+        }
+
+        public List<TipoGasto> FindAll()
+        {
+            return _context.TipoGastos.ToList();
+        }
+    }
+}

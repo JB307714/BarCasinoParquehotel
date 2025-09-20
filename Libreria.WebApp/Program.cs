@@ -1,0 +1,60 @@
+using Libreria.LogicaAccesoDatos;
+using Libreria.LogicaAccesoDatos.Repositorios;
+using Libreria.LogicaAplicacion.CasosUso.CUTipoGasto;
+using Libreria.LogicaAplicacion.CasosUso.CUUsuario;
+using Libreria.LogicaAplicacion.ICasosUso.ICUTipoGasto;
+using Libreria.LogicaAplicacion.ICasosUso.ICUUsuario;
+using Libreria.LogicaNegocio.InterfacesRepositorios;
+using Microsoft.EntityFrameworkCore;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Configurar la cadena de conexión (desde appsettings.json)
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+// Registrar el DbContext en el contenedor de servicios 
+builder.Services.AddDbContext<AplicationDBContext>(options => options.UseSqlServer(connectionString));
+
+// Add services to the container.
+builder.Services.AddControllersWithViews();
+
+// Inyectar los repositorios en el contenedor de servicios
+builder.Services.AddScoped<IRepoEquipo, RepoEquipo>();
+builder.Services.AddScoped<IRepoMetodoPago, RepoMetodoPago>();
+builder.Services.AddScoped<IRepoPagoRecurrente, RepoPagoRecurrente>();
+builder.Services.AddScoped<IRepoPagoUnico, RepoPagoUnico>();
+builder.Services.AddScoped<IRepoPagoRegistrado, RepoPagoRegistrado>();
+builder.Services.AddScoped<IRepoTipoGasto, RepoTipoGasto>();
+builder.Services.AddScoped<IRepoUsuario, RepoUsuario>();
+builder.Services.AddScoped<IRepoRol, RepoRol>();
+
+
+//ID Casos de uso
+builder.Services.AddScoped<ICUAltaTipoGasto, CUAltaTipoGasto>();
+builder.Services.AddScoped<ICUAltaUsaurio, CUAltaUsuario>();
+
+
+
+
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Home/Error");
+    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+    app.UseHsts();
+}
+
+app.UseHttpsRedirection();
+app.UseStaticFiles();
+
+app.UseRouting();
+
+app.UseAuthorization();
+
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Home}/{action=Index}/{id?}");
+
+app.Run();

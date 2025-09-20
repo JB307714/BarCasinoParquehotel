@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Folder Include="DTOs\DTOsLogin\" />
+    <Folder Include="DTOs\EquipoDTO\" />
+    <Folder Include="DTOs\PagoRegistadoDTO\" />
+    <Folder Include="DTOs\PagoUnicoDTO\" />
+    <Folder Include="DTOs\PagoRecurrenteDTO\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Libreria.LogicaNegocio\Libreria.LogicaNegocio.csproj" />
+  </ItemGroup>
+
+</Project>
