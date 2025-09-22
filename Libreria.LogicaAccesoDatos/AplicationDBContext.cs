@@ -25,7 +25,7 @@ namespace Libreria.LogicaAccesoDatos
         public DbSet<PagoRecurrente> PagosRecurrentes { get; set; }
         public DbSet<MetodoPago> MetodoPagos    { get; set; }
         public DbSet<PagoUnico> PagosUnicos { get; set; }
-
+        public DbSet<Auditoria> Auditorias { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);

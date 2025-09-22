@@ -8,14 +8,17 @@ namespace Libreria.WebApp.Controllers
     {
 
         private ICUAltaTipoGasto _CUAltaTipoGasto;
+        private ICUListarGastos _CUListarGastos;
 
-        public TipoGastoController(ICUAltaTipoGasto CUAltaTipoGasto)
+        public TipoGastoController(ICUAltaTipoGasto CUAltaTipoGasto, ICUListarGastos CUListarGastos)
         {
             _CUAltaTipoGasto = CUAltaTipoGasto;
+            _CUListarGastos = CUListarGastos;
+           
         }
         public IActionResult Index()
         {
-            return View();
+            return View(_CUListarGastos.TipoGastos());
         }
 
         public IActionResult Create()

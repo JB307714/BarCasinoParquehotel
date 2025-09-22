@@ -16,10 +16,11 @@ namespace Libreria.LogicaAccesoDatos.Repositorios
             _context = context;
         }
 
-        public void Add(Usuario nuevo) 
+        public int Add(Usuario nuevo) 
         { 
            _context.Usuarios.Add(nuevo);
               _context.SaveChanges();
+              return nuevo.Id ;
         }
 
         public void Remove(Usuario usuario) 
@@ -41,6 +42,11 @@ namespace Libreria.LogicaAccesoDatos.Repositorios
         public List<Usuario> FindAll() 
         { 
             return _context.Usuarios.ToList();
+        }
+
+        public Usuario FindByUsername(string username)
+        {
+            return _context.Usuarios.Where(p=>p.Nombre == username).SingleOrDefault();
         }
     }
 }

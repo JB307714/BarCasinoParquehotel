@@ -19,6 +19,15 @@ namespace Libreria.DTOs.Mappers
             return usuario;
         }
 
+        public static Usuario FromDTOUsuarioTOUsuario(DTOUsuario dto)
+        {
+            Usuario usuario = new Usuario();
+            usuario.Nombre = dto.Nombre;
+            usuario.Apellido = dto.Apellido;
+            usuario.Contrasena = dto.Contrasena;
+            return usuario;
+        }
+
         public static DTOUsuario FromUsuarioToDTOUsuario(Usuario usuario)
         {
             DTOUsuario dto = new DTOUsuario();
@@ -26,7 +35,7 @@ namespace Libreria.DTOs.Mappers
             dto.Nombre = usuario.Nombre;
             dto.Apellido = usuario.Apellido;
             dto.Contrasena = usuario.Contrasena;
-            dto.Equipo = usuario.Equipo;
+            
             return dto;
         }
 

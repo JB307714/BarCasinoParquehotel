@@ -9,10 +9,11 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Configurar la cadena de conexión (desde appsettings.json)
+// Configurar la cadena de conexiï¿½n (desde appsettings.json)
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 // Registrar el DbContext en el contenedor de servicios 
 builder.Services.AddDbContext<AplicationDBContext>(options => options.UseSqlServer(connectionString));
+builder.Services.AddSession();
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
@@ -26,11 +27,14 @@ builder.Services.AddScoped<IRepoPagoRegistrado, RepoPagoRegistrado>();
 builder.Services.AddScoped<IRepoTipoGasto, RepoTipoGasto>();
 builder.Services.AddScoped<IRepoUsuario, RepoUsuario>();
 builder.Services.AddScoped<IRepoRol, RepoRol>();
+builder.Services.AddScoped<IRepoAuditoria, RepoAuditoria>();
 
 
 //ID Casos de uso
 builder.Services.AddScoped<ICUAltaTipoGasto, CUAltaTipoGasto>();
 builder.Services.AddScoped<ICUAltaUsaurio, CUAltaUsuario>();
+builder.Services.AddScoped<ICULogin, CULogin>();
+builder.Services.AddScoped<ICUListarGastos, CUListarGasto>();
 
 
 
@@ -50,7 +54,7 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
-
+app.UseSession();
 app.UseAuthorization();
 
 app.MapControllerRoute(

@@ -9,7 +9,7 @@ namespace Libreria.LogicaNegocio.InterfacesRepositorios
 {
     public interface IRepoTipoGasto
     {
-        void Add(TipoGasto nuevo);
+        int Add(TipoGasto nuevo);
         void Remove(TipoGasto tipoGasto);
         void Update(TipoGasto tipoGasto);
         List<TipoGasto> FindAll();

@@ -1,0 +1,27 @@
+@using Libreria.DTOs.DTOs.DTOsLogin
+@model DTOLogin
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<h2>Login</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div style="color:red">@ViewBag.Error</div>
+}
+
+<form asp-action="Login" method="post">
+    <div>
+        <label>Usuario:</label>
+        <input asp-for="Username" placeholder="Ingrese su usuario" />
+    </div>
+    <div>
+        <label>Contraseña:</label>
+        <input asp-for="Password" type="password" placeholder="Ingrese su contraseña" />
+    </div>
+    <button type="submit">Ingresar</button>
+</form>
+
+@ViewBag.msg 

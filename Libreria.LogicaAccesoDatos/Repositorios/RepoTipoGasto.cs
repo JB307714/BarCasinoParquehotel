@@ -16,10 +16,11 @@ namespace Libreria.LogicaAccesoDatos.Repositorios
             _context = context;
         }
 
-        public void Add(TipoGasto nuevo)
+        public int Add(TipoGasto nuevo)
         {
             _context.TipoGastos.Add(nuevo);
             _context.SaveChanges();
+            return nuevo.Id;
         }
 
         public void Remove(TipoGasto tipoGasto)

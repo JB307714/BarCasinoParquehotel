@@ -14,7 +14,7 @@ namespace Libreria.LogicaNegocio.Entidades
         public string? Entidad { get; set; }
         public string? Usuario { get; set; }
         public int? EntidadId { get; set; }
-        public string Observaciones { get; set; }
+        public string? Observaciones { get; set; }
 
         public Auditoria()
         {
