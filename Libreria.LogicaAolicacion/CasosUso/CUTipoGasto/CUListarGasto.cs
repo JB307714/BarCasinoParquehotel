@@ -21,6 +21,6 @@ public class CUListarGasto : ICUListarGastos
         List<TipoGasto> gastos = _repoTipoGasto.FindAll();
         List<DTOTipoGasto> gastosDTO = MapperTipoGasto.FromListTipoGastoToListDTOTipoGasto(gastos);
         return gastosDTO;
-
+        
     }
 }

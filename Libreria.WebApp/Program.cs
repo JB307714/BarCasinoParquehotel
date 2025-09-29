@@ -35,6 +35,10 @@ builder.Services.AddScoped<ICUAltaTipoGasto, CUAltaTipoGasto>();
 builder.Services.AddScoped<ICUAltaUsaurio, CUAltaUsuario>();
 builder.Services.AddScoped<ICULogin, CULogin>();
 builder.Services.AddScoped<ICUListarGastos, CUListarGasto>();
+builder.Services.AddScoped<ICUListarUsuarios, CUListarUsuarios>();
+builder.Services.AddScoped<ICUObtenerTipoGasto, CUObtenerTipoGasto>();
+builder.Services.AddScoped<ICUEditarTipoGasto, CUEditarTipoGasto>();
+builder.Services.AddScoped<ICUEliminarGasto, CUEliminarGasto>();
 
 
 

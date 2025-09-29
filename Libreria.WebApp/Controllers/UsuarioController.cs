@@ -8,15 +8,17 @@ namespace Libreria.WebApp.Controllers
     public class UsuarioController : Controller
     {
         private ICUAltaUsaurio _CUAltaUsuario;
+        private ICUListarUsuarios _CUListarUsuarios;
 
-        public UsuarioController(ICUAltaUsaurio CUAltaUsuario)
+        public UsuarioController(ICUAltaUsaurio CUAltaUsuario, ICUListarUsuarios CUListarUsuarios)
         {
             _CUAltaUsuario = CUAltaUsuario;
+            _CUListarUsuarios = CUListarUsuarios;
         }
 
         public IActionResult Index()
         {
-            return View();
+            return View(_CUListarUsuarios.Usuarios());
         }
 
         public IActionResult Create()

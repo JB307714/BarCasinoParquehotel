@@ -10,8 +10,10 @@ namespace Libreria.LogicaNegocio.InterfacesRepositorios
     public interface IRepoTipoGasto
     {
         int Add(TipoGasto nuevo);
-        void Remove(TipoGasto tipoGasto);
+        void Remove(int id);
         void Update(TipoGasto tipoGasto);
         List<TipoGasto> FindAll();
+        
+        TipoGasto FindByID(int id);
     }
 }

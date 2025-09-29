@@ -11,6 +11,7 @@ namespace Libreria.LogicaAccesoDatos.Repositorios
     public class RepoTipoGasto : IRepoTipoGasto
     {
         private AplicationDBContext _context;
+
         public RepoTipoGasto(AplicationDBContext context)
         {
             _context = context;
@@ -23,9 +24,12 @@ namespace Libreria.LogicaAccesoDatos.Repositorios
             return nuevo.Id;
         }
 
-        public void Remove(TipoGasto tipoGasto)
+        
+
+        public void Remove(int id)
         {
-            _context.TipoGastos.Remove(tipoGasto);
+            TipoGasto aEliminar = FindByID(id);
+            _context.TipoGastos.Remove(aEliminar);
             _context.SaveChanges();
         }
 
@@ -38,6 +42,12 @@ namespace Libreria.LogicaAccesoDatos.Repositorios
         public List<TipoGasto> FindAll()
         {
             return _context.TipoGastos.ToList();
+        }
+
+        public TipoGasto FindByID(int id)
+        {
+            return _context.TipoGastos.Find(id);
+
         }
     }
 }
