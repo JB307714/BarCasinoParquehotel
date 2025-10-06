@@ -199,26 +199,16 @@ namespace Libreria.LogicaAccesoDatos.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("rolId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("EquipoId");
 
+                    b.HasIndex("rolId");
+
                     b.ToTable("Usuarios");
-                });
-
-            modelBuilder.Entity("RolUsuario", b =>
-                {
-                    b.Property<int>("RolesId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("UsuariosId")
-                        .HasColumnType("int");
-
-                    b.HasKey("RolesId", "UsuariosId");
-
-                    b.HasIndex("UsuariosId");
-
-                    b.ToTable("RolUsuario");
                 });
 
             modelBuilder.Entity("Libreria.LogicaNegocio.Entidades.PagoRecurrente", b =>
@@ -284,22 +274,15 @@ namespace Libreria.LogicaAccesoDatos.Migrations
                         .WithMany("Usuarios")
                         .HasForeignKey("EquipoId");
 
+                    b.HasOne("Libreria.LogicaNegocio.Entidades.Rol", "rol")
+                        .WithMany("Usuarios")
+                        .HasForeignKey("rolId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("Equipo");
-                });
 
-            modelBuilder.Entity("RolUsuario", b =>
-                {
-                    b.HasOne("Libreria.LogicaNegocio.Entidades.Rol", null)
-                        .WithMany()
-                        .HasForeignKey("RolesId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Libreria.LogicaNegocio.Entidades.Usuario", null)
-                        .WithMany()
-                        .HasForeignKey("UsuariosId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.Navigation("rol");
                 });
 
             modelBuilder.Entity("Libreria.LogicaNegocio.Entidades.Equipo", b =>
@@ -310,6 +293,11 @@ namespace Libreria.LogicaAccesoDatos.Migrations
             modelBuilder.Entity("Libreria.LogicaNegocio.Entidades.MetodoPago", b =>
                 {
                     b.Navigation("PagosRegistrados");
+                });
+
+            modelBuilder.Entity("Libreria.LogicaNegocio.Entidades.Rol", b =>
+                {
+                    b.Navigation("Usuarios");
                 });
 
             modelBuilder.Entity("Libreria.LogicaNegocio.Entidades.TipoGasto", b =>

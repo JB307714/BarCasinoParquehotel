@@ -13,7 +13,7 @@ namespace Libreria.LogicaNegocio.Entidades
         public string Nombre { get; set; }
         public string Apellido { get; set; }
         public string Contrasena { get; set; }
-        public List<Rol>? Roles { get; set; }
+        public Rol rol { get; set; } 
         public Equipo? Equipo { get; set; }
         public List<PagoRegistrado>? PagosRegistrados { get; set; }
         

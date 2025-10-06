@@ -16,6 +16,7 @@ namespace Libreria.DTOs.Mappers
             usuario.Nombre= dto.Nombre;
             usuario.Apellido= dto.Apellido;
             usuario.Contrasena = dto.Contrasena;
+            
             return usuario;
         }
 

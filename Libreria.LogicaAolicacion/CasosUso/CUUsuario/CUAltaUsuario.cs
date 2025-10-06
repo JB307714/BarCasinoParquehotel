@@ -15,13 +15,16 @@ namespace Libreria.LogicaAplicacion.CasosUso.CUUsuario
     public class CUAltaUsuario : ICUAltaUsaurio
     {
         private IRepoUsuario _repoUsuario;
+        private IRepoRol _repoRol;
         private IRepoAuditoria _repoAuditoria;
 
         public CUAltaUsuario(IRepoUsuario repoUsuario
-                            ,IRepoAuditoria repoAuditoria)
+                            ,IRepoAuditoria repoAuditoria
+                            ,IRepoRol repoRol)
         {
             _repoUsuario = repoUsuario;
             _repoAuditoria = repoAuditoria;
+            _repoRol = repoRol;
         }
         
 
@@ -29,7 +32,9 @@ namespace Libreria.LogicaAplicacion.CasosUso.CUUsuario
         {
             try
             {
+                Rol RoldelAutor = _repoRol.FindById(nuevo.idRol);
                 Usuario u = MapperUsuario.FromDTOAltaUsuarioTOUsuario(nuevo);
+                nuevo.idRol = RoldelAutor.Id; 
                 int idInsertado = _repoUsuario.Add(u);
                 
                 Auditoria aud = new Auditoria();

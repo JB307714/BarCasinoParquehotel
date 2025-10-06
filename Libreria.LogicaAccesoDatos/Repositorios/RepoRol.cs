@@ -16,16 +16,35 @@ namespace Libreria.LogicaAccesoDatos.Repositorios
             _context = context;
         }
 
-        public void Add(Rol nuevo)
+
+        public int Add(Rol nuevo)
         {
             _context.Roles.Add(nuevo);
             _context.SaveChanges();
+            return nuevo.Id;
         }
 
         public void Remove(Rol rol)
         {
             _context.Roles.Remove(rol);
             _context.SaveChanges();
+            
+        }
+
+        public void Update(Rol rol)
+        {
+            _context.Roles.Update(rol);
+            _context.SaveChanges();
+        }
+
+        public List<Rol> FindAll()
+        {
+            return _context.Roles.ToList();
+        }
+
+        public Rol FindById(int id)
+        {
+            return _context.Roles.FirstOrDefault(r => r.Id == id);
         }
     }
 }

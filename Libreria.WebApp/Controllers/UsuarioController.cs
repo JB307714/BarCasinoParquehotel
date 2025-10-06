@@ -1,5 +1,6 @@
 ﻿using Libreria.DTOs.DTOs.TipoGastoDTO;
 using Libreria.DTOs.DTOs.UsuarioDTO;
+using Libreria.LogicaAplicacion.ICasosUso.ICURol;
 using Libreria.LogicaAplicacion.ICasosUso.ICUUsuario;
 using Microsoft.AspNetCore.Mvc;
 
@@ -9,11 +10,13 @@ namespace Libreria.WebApp.Controllers
     {
         private ICUAltaUsaurio _CUAltaUsuario;
         private ICUListarUsuarios _CUListarUsuarios;
+        private ICUObtenerRoles  _CUObtenerRoles;
 
-        public UsuarioController(ICUAltaUsaurio CUAltaUsuario, ICUListarUsuarios CUListarUsuarios)
+        public UsuarioController(ICUAltaUsaurio CUAltaUsuario, ICUListarUsuarios CUListarUsuarios, ICUObtenerRoles CUObtenerRoles)
         {
             _CUAltaUsuario = CUAltaUsuario;
             _CUListarUsuarios = CUListarUsuarios;
+            _CUObtenerRoles = CUObtenerRoles;
         }
 
         public IActionResult Index()
@@ -23,7 +26,12 @@ namespace Libreria.WebApp.Controllers
 
         public IActionResult Create()
         {
-            return View();
+            var dto = new DTOAltaUsuario();
+            dto.Rol = _CUObtenerRoles.ObtenerRoles();
+            return View(dto);
+            
+            
+            
         }
 
         [HttpPost]
@@ -32,6 +40,7 @@ namespace Libreria.WebApp.Controllers
             try
             {
                 _CUAltaUsuario.AltaUsuario(nuevo);
+                //ME FALTA GUARDARLO AQUI EL ROL PARA QUE LO MANDE.
                 ViewBag.Message = "Usuario creado con exito";
 
             }

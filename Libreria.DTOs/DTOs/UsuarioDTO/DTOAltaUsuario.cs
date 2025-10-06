@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Libreria.DTOs.DTOs.RolDTO;
 
 namespace Libreria.DTOs.DTOs.UsuarioDTO
 {
@@ -12,6 +13,9 @@ namespace Libreria.DTOs.DTOs.UsuarioDTO
         public string Nombre { get; set; }
         public string Apellido { get; set; }
         public string Contrasena { get; set; }
+        
+        public List<DTORol> Rol { get; set; } // em aca tamppco se que hice
+        public int idRol { get; set; } // esta conectado con el de arriba
 
         
     }
