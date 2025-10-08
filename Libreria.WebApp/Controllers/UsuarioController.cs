@@ -40,7 +40,7 @@ namespace Libreria.WebApp.Controllers
             try
             {
                 _CUAltaUsuario.AltaUsuario(nuevo);
-                //ME FALTA GUARDARLO AQUI EL ROL PARA QUE LO MANDE.
+                
                 ViewBag.Message = "Usuario creado con exito";
 
             }
@@ -48,7 +48,9 @@ namespace Libreria.WebApp.Controllers
             {
                 ViewBag.Message = "Error al crear el Usuario: " + e.Message;
             }
-            return View();
+            DTOAltaUsuario dto = new DTOAltaUsuario();
+            dto.Rol = _CUObtenerRoles.ObtenerRoles();
+            return View(dto);
         }
     }
 }

@@ -14,6 +14,8 @@ namespace Libreria.DTOs.DTOs.UsuarioDTO
         public string Apellido { get; set; }
         public string Contrasena { get; set; }
         
+        public string Email { get; set; }
+        
         public List<DTORol> Rol { get; set; } // em aca tamppco se que hice
         public int idRol { get; set; } // esta conectado con el de arriba
 

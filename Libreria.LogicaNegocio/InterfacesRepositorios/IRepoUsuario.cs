@@ -9,12 +9,13 @@ namespace Libreria.LogicaNegocio.InterfacesRepositorios
 {
     public interface IRepoUsuario
     {
-        int Add(Usuario nuevo);
+        void Add(Usuario nuevo);
         void Remove(Usuario usuario);
         void Update(Usuario usuario);
         Usuario FindById(int id);
         List<Usuario> FindAll();
         
-        Usuario FindByUsername(string username);
+        Usuario FindByEmail(string Email);
+        
     }
 }

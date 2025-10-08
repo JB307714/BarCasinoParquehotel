@@ -1,4 +1,5 @@
 using Libreria.DTOs.DTOs.DTOsLogin;
+using Libreria.DTOs.DTOs.UsuarioDTO;
 using Libreria.LogicaAplicacion.ICasosUso.ICUUsuario;
 using Microsoft.AspNetCore.Mvc;
 
@@ -27,7 +28,12 @@ public class AuthController : Controller
     {
         try
         {
-            _cuLogin.VerificarExistencia(dtoLogin);
+            // Verifico existencia de usuario
+            DTOUsuario u = _cuLogin.VerificarExistencia(dtoLogin);
+            
+            //Grabar las variables de sesion.
+            HttpContext.Session.SetInt32("Usuario", u.Id);
+            HttpContext.Session.SetString("Rol", u.Rol );
             ViewBag.msg = "Login Exitoso";
 
 

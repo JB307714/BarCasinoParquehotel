@@ -15,6 +15,8 @@ namespace Libreria.DTOs.DTOs.UsuarioDTO
         public string Apellido { get; set; }
         public string Contrasena { get; set; }
         
+        public string Email { get; set; }
+        
         public string Rol { get; set; }
 
        

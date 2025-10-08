@@ -15,7 +15,8 @@ namespace Libreria.DTOs.Mappers
             Usuario usuario = new Usuario();
             usuario.Nombre= dto.Nombre;
             usuario.Apellido= dto.Apellido;
-            usuario.Contrasena = dto.Contrasena;
+            usuario.Email = dto.Email;
+            usuario.Contrasena = Utilidades.Crypto.HashConBcrypt(dto.Contrasena);
             
             return usuario;
         }
@@ -25,7 +26,9 @@ namespace Libreria.DTOs.Mappers
             Usuario usuario = new Usuario();
             usuario.Nombre = dto.Nombre;
             usuario.Apellido = dto.Apellido;
+            usuario.Email = dto.Email;
             usuario.Contrasena = dto.Contrasena;
+            
             return usuario;
         }
 
@@ -35,6 +38,8 @@ namespace Libreria.DTOs.Mappers
             dto.Id = usuario.Id;
             dto.Nombre = usuario.Nombre;
             dto.Apellido = usuario.Apellido;
+            dto.Email = usuario.Email;
+            dto.Rol = usuario.rol.ToString();
             dto.Contrasena = usuario.Contrasena;
             
             return dto;

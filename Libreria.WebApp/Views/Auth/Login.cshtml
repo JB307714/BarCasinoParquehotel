@@ -14,8 +14,8 @@
 
 <form asp-action="Login" method="post">
     <div>
-        <label>Usuario:</label>
-        <input asp-for="Username" placeholder="Ingrese su usuario" />
+        <label>Email:</label>
+        <input asp-for="Email" placeholder="Ingrese su Email" />
     </div>
     <div>
         <label>Contraseña:</label>
@@ -25,3 +25,7 @@
 </form>
 
 @ViewBag.msg 
+@section Scripts
+{
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

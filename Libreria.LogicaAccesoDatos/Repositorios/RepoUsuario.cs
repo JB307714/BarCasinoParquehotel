@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 
 namespace Libreria.LogicaAccesoDatos.Repositorios
 {
@@ -16,11 +17,11 @@ namespace Libreria.LogicaAccesoDatos.Repositorios
             _context = context;
         }
 
-        public int Add(Usuario nuevo) 
+        public void Add(Usuario nuevo) 
         { 
            _context.Usuarios.Add(nuevo);
               _context.SaveChanges();
-              return nuevo.Id ;
+               
         }
 
         public void Remove(Usuario usuario) 
@@ -44,9 +45,9 @@ namespace Libreria.LogicaAccesoDatos.Repositorios
             return _context.Usuarios.ToList();
         }
 
-        public Usuario FindByUsername(string username)
+        public Usuario FindByEmail(string email)
         {
-            return _context.Usuarios.Where(p=>p.Nombre == username).SingleOrDefault();
+            return _context.Usuarios.Include(u=>u.rol).Where(u=>u.Email.Equals(email)).SingleOrDefault();
         }
     }
 }

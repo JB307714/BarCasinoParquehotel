@@ -33,14 +33,17 @@ namespace Libreria.LogicaAplicacion.CasosUso.CUUsuario
             try
             {
                 Rol RoldelAutor = _repoRol.FindById(nuevo.idRol);
+                
+                
                 Usuario u = MapperUsuario.FromDTOAltaUsuarioTOUsuario(nuevo);
-                nuevo.idRol = RoldelAutor.Id; 
-                int idInsertado = _repoUsuario.Add(u);
+                u.rol = RoldelAutor;
+                _repoUsuario.Add(u);
+                
                 
                 Auditoria aud = new Auditoria();
                 aud.Accion = "AltaUsuario Correcta";
                 aud.Entidad = "Usuario";
-                aud.EntidadId  = idInsertado;
+                aud.EntidadId  = u.Id;
                 aud.Observaciones= JsonSerializer.Serialize(nuevo);
                 _repoAuditoria.Add(aud);
 

@@ -16,21 +16,18 @@ public class CULogin:ICULogin
         _repoUsuario = repoUsuario;
         
     }
-    
+
     public DTOUsuario VerificarExistencia(DTOLogin dto)
     {
-        Usuario buscado = _repoUsuario.FindByUsername(dto.Username);
-        if (buscado is not null)
+        Usuario buscado = _repoUsuario.FindByEmail(dto.Email);
+        if (buscado != null)
         {
-            if (buscado.Contrasena == dto.Password)
+            if (Utilidades.Crypto.VerificarHashConBcrypt(dto.Password,buscado.Contrasena))
             {
                 return MapperUsuario.FromUsuarioToDTOUsuario(buscado);
-            }
-            
                 
-            
+            }
         }
-        return null; //tengo que armar CUSTOM EXCEPTIONS
-        
+        return null;
     }
 }
