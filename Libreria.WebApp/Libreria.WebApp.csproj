@@ -25,4 +25,8 @@
     <ProjectReference Include="..\Libreria.LogicaAolicacion\Libreria.LogicaAplicacion.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Views\Equipo\" />
+  </ItemGroup>
+
 </Project>
