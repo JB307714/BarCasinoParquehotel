@@ -37,7 +37,7 @@ namespace Libreria.LogicaAccesoDatos.Repositorios
         }
         public Usuario FindById(int id) 
         { 
-            return _context.Usuarios.FirstOrDefault(u => u.Id == id);
+            return _context.Usuarios.Include(u => u.rol ).Include(u=>u.Equipo).Where(u =>u.Id==id).FirstOrDefault();
         }
 
         public List<Usuario> FindAll() 
@@ -47,7 +47,7 @@ namespace Libreria.LogicaAccesoDatos.Repositorios
 
         public Usuario FindByEmail(string email)
         {
-            return _context.Usuarios.Include(u=>u.rol).Where(u=>u.Email.Equals(email)).SingleOrDefault();
+            return _context.Usuarios.Include(u=>u.rol).Include(u=>u.Equipo).Where(u=>u.Email.Equals(email)).SingleOrDefault();
         }
     }
 }

@@ -17,7 +17,7 @@ var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 // Registrar el DbContext en el contenedor de servicios 
 builder.Services.AddDbContext<AplicationDBContext>(options => options.UseSqlServer(connectionString));
-builder.Services.AddSession();
+
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
@@ -50,7 +50,7 @@ builder.Services.AddScoped<ICUAltaEquipo, CUAltaEquipo>();
 builder.Services.AddScoped<ICUObtenerEquipos, CUObtenerEquipos>();
 
 
-
+builder.Services.AddSession();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -70,6 +70,6 @@ app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+    pattern: "{controller=Auth}/{action=Login}/{id?}");
 
 app.Run();

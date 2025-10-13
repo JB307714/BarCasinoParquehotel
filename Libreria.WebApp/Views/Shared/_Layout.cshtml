@@ -1,4 +1,10 @@
-﻿<!DOCTYPE html>
+﻿@{
+    string logueadoEmail = Context.Session.GetString("LogueadoEmail");
+    string logueadoRoles = Context.Session.GetString("LogueadoRoles");
+
+}
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -22,9 +28,34 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
+                        @if (logueadoEmail == null)
+                        {
+                            //No hay nadie logueado.
+                            //Aca van los botones para el deslogueado
+                           
+
+              
+
+                        }
+                        else
+                        {
+                            @if (logueadoRoles.Contains("Administrador"))
+                            {
+                                
+                            }
+                            else if (logueadoRoles.Contains("Empleado"))
+                            {
+                                //Aca van los botones solo para el Empleado
+
+                            }
+                            
+
+                        }
+
+
+
+
+                     
                     </ul>
                 </div>
             </div>

@@ -32,9 +32,10 @@ public class AuthController : Controller
             DTOUsuario u = _cuLogin.VerificarExistencia(dtoLogin);
             
             //Grabar las variables de sesion.
-            HttpContext.Session.SetInt32("Usuario", u.Id);
+            HttpContext.Session.SetString("Usuario", u.Email);
             HttpContext.Session.SetString("Rol", u.Rol );
             ViewBag.msg = "Login Exitoso";
+            return RedirectToAction("Index", "Home");
 
 
         }
@@ -43,5 +44,11 @@ public class AuthController : Controller
             ViewBag.msg = "No se pudo verificar el usuario";
         }
        return View();
+    }
+    
+    public IActionResult Logout() {
+
+        HttpContext.Session.Clear();
+        return RedirectToAction("Index", "Home");
     }
 }

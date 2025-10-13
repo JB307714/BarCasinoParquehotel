@@ -2,10 +2,12 @@ using Libreria.DTOs.DTOs.EquipoDTO;
 using Libreria.DTOs.DTOs.RolDTO;
 using Libreria.LogicaAplicacion.CasosUso.CUEquipo;
 using Libreria.LogicaAplicacion.ICasosUso.ICUEquipo;
+using Libreria.WebApp.Filtros;
 using Microsoft.AspNetCore.Mvc;
 using Index = Microsoft.EntityFrameworkCore.Metadata.Internal.Index;
 
 namespace Libreria.WebApp.Controllers;
+
 
 public class EquipoController : Controller
 {

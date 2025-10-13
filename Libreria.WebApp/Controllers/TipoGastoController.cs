@@ -1,9 +1,12 @@
 ﻿using Libreria.DTOs.DTOs.TipoGastoDTO;
 using Libreria.LogicaAplicacion.ICasosUso.ICUTipoGasto;
+using Libreria.WebApp.Filtros;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Libreria.WebApp.Controllers
 {
+   
+
     public class TipoGastoController : Controller
     {
 
@@ -21,11 +24,14 @@ namespace Libreria.WebApp.Controllers
             _CUEliminarGasto = CUEliminarGasto;
            
         }
+        
+        
         public IActionResult Index()
         {
             return View(_CUListarGastos.TipoGastos());
         }
 
+        
         public IActionResult Create()
         {
             return View();
@@ -46,6 +52,7 @@ namespace Libreria.WebApp.Controllers
             return View();
         }
 
+        
         public IActionResult Edit(int id)
         {
             DTOTipoGasto dto = _CUObtenerTipoGasto.ObtenerTipoGasto(id);
@@ -73,7 +80,10 @@ namespace Libreria.WebApp.Controllers
             
 
         }
+        
+        
 
+        
         public IActionResult Delete(int id)
         {
             DTOTipoGasto buscado = _CUObtenerTipoGasto.ObtenerTipoGasto(id);

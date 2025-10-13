@@ -29,6 +29,7 @@ namespace Libreria.DTOs.Mappers
             usuario.Email = dto.Email;
             usuario.Contrasena = dto.Contrasena;
             
+            
             return usuario;
         }
 
@@ -39,8 +40,8 @@ namespace Libreria.DTOs.Mappers
             dto.Nombre = usuario.Nombre;
             dto.Apellido = usuario.Apellido;
             dto.Email = usuario.Email;
-            dto.Rol = usuario.rol.ToString();
             dto.Equipo = usuario.Equipo.ToString();
+            dto.Rol = usuario.rol.ToString();
             dto.Contrasena = usuario.Contrasena;
             
             return dto;

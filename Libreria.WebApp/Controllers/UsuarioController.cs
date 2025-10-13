@@ -3,10 +3,12 @@ using Libreria.DTOs.DTOs.UsuarioDTO;
 using Libreria.LogicaAplicacion.ICasosUso.ICUEquipo;
 using Libreria.LogicaAplicacion.ICasosUso.ICURol;
 using Libreria.LogicaAplicacion.ICasosUso.ICUUsuario;
+using Libreria.WebApp.Filtros;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Libreria.WebApp.Controllers
 {
+   
     public class UsuarioController : Controller
     {
         private ICUAltaUsaurio _CUAltaUsuario;
@@ -22,6 +24,7 @@ namespace Libreria.WebApp.Controllers
             _CUObtenerEquipos = CUObtenerEquipos;
         }
 
+        
         public IActionResult Index()
         {
             return View(_CUListarUsuarios.Usuarios());

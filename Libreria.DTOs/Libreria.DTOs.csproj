@@ -8,9 +8,6 @@
 
   <ItemGroup>
     <Folder Include="DTOs\MetodoPagoDTO\" />
-    <Folder Include="DTOs\PagoRegistadoDTO\" />
-    <Folder Include="DTOs\PagoUnicoDTO\" />
-    <Folder Include="DTOs\PagoRecurrenteDTO\" />
   </ItemGroup>
 
   <ItemGroup>

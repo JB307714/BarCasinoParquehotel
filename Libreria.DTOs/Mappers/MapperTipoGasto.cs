@@ -24,6 +24,7 @@ namespace Libreria.DTOs.Mappers
             dto.Id = tipoGasto.Id;
             dto.Nombre = tipoGasto.Nombre;
             dto.Descripcion = tipoGasto.Descripcion;
+            dto.Activo = tipoGasto.Activo;
             return dto;
         }
 
