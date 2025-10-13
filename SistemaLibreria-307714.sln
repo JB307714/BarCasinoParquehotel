@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36511.14 d17.14
+VisualStudioVersion = 17.14.36511.14
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Libreria.WebApp", "Libreria.WebApp\Libreria.WebApp.csproj", "{DD91A873-183B-43F9-ACF6-C92A986D89A2}"
 EndProject
@@ -14,6 +14,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Libreria.LogicaNegocio", "Libreria.LogicaNegocio\Libreria.LogicaNegocio.csproj", "{E1066A36-58E6-439D-A5D7-2A097FB09C45}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Utilidades", "Utilidades\Utilidades.csproj", "{FBE54AF0-DBE4-4EEE-A509-DAB4C23E92CE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Libreria.WebAPI", "Libreria.WebAPI\Libreria.WebAPI.csproj", "{C88E1515-4B8E-48D9-966E-B406683A3555}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -45,6 +47,10 @@ Global
 		{FBE54AF0-DBE4-4EEE-A509-DAB4C23E92CE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{FBE54AF0-DBE4-4EEE-A509-DAB4C23E92CE}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{FBE54AF0-DBE4-4EEE-A509-DAB4C23E92CE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C88E1515-4B8E-48D9-966E-B406683A3555}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C88E1515-4B8E-48D9-966E-B406683A3555}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C88E1515-4B8E-48D9-966E-B406683A3555}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C88E1515-4B8E-48D9-966E-B406683A3555}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
