@@ -1,8 +1,10 @@
 using Libreria.LogicaAccesoDatos;
 using Libreria.LogicaAccesoDatos.Repositorios;
+using Libreria.LogicaAplicacion.CasosUso.CUEquipo;
 using Libreria.LogicaAplicacion.CasosUso.CURol;
 using Libreria.LogicaAplicacion.CasosUso.CUTipoGasto;
 using Libreria.LogicaAplicacion.CasosUso.CUUsuario;
+using Libreria.LogicaAplicacion.ICasosUso.ICUEquipo;
 using Libreria.LogicaAplicacion.ICasosUso.ICURol;
 using Libreria.LogicaAplicacion.ICasosUso.ICUTipoGasto;
 using Libreria.LogicaAplicacion.ICasosUso.ICUUsuario;
@@ -44,6 +46,7 @@ builder.Services.AddScoped<ICUEditarTipoGasto, CUEditarTipoGasto>();
 builder.Services.AddScoped<ICUEliminarGasto, CUEliminarGasto>();
 builder.Services.AddScoped<ICUAltaRol, CUAltaRol>();
 builder.Services.AddScoped<ICUObtenerRoles, CUObtenerRoles>();
+builder.Services.AddScoped<ICUAltaEquipo, CUAltaEquipo>();
 
 
 

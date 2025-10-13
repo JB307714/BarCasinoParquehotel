@@ -7,12 +7,10 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="CasosUso\CUEquipo\" />
     <Folder Include="CasosUso\CUMetodoPago\" />
     <Folder Include="CasosUso\CUPagoRecurrente\" />
     <Folder Include="CasosUso\CUPagoUnico\" />
     <Folder Include="CasosUso\CUPagoRegistrado\" />
-    <Folder Include="ICasosUso\ICUEquipo\" />
     <Folder Include="ICasosUso\ICUMetodoPago\" />
     <Folder Include="ICasosUso\ICUPagoRecurrente\" />
     <Folder Include="ICasosUso\ICUPagoUnico\" />
