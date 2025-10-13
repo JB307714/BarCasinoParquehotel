@@ -1,3 +1,5 @@
+using Libreria.DTOs.DTOs.MetodoPagoDTO;
+using Libreria.DTOs.DTOs.TipoGastoDTO;
 using Libreria.LogicaNegocio.Entidades;
 
 namespace Libreria.DTOs.DTOs.PagoRegistadoDTO;
@@ -5,11 +7,12 @@ namespace Libreria.DTOs.DTOs.PagoRegistadoDTO;
 public class DTOAltaPago
 {
     public string TipoPago { get; set; }
-    public MetodoPago MetodoPago { get; set; }
+    public List<DTOMetodoPago> MetodoPago { get; set; }
+    public int IdMetodoPago { get; set; }
     public string descripcion { get; set; }
     public decimal Monto { get; set; }
     public int IdUsuario { get; set; }
-    public TipoGasto  TipoGastos { get; set; }
+    public List<DTOTipoGasto>  TipoGastos { get; set; }
     public int idTipoGasto { get; set; }
     
     //UNICAMENTE PARA PAGO UNICO 

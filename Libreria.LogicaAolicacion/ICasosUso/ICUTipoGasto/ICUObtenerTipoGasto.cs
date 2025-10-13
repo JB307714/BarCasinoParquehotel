@@ -6,4 +6,5 @@ public interface ICUObtenerTipoGasto
 {
     DTOTipoGasto ObtenerTipoGasto(int id);
     
+    
 }

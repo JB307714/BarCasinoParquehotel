@@ -1,10 +1,14 @@
 using Libreria.LogicaAccesoDatos;
 using Libreria.LogicaAccesoDatos.Repositorios;
 using Libreria.LogicaAplicacion.CasosUso.CUEquipo;
+using Libreria.LogicaAplicacion.CasosUso.CUMetodoPago;
+using Libreria.LogicaAplicacion.CasosUso.CUPagoRegistrado;
 using Libreria.LogicaAplicacion.CasosUso.CURol;
 using Libreria.LogicaAplicacion.CasosUso.CUTipoGasto;
 using Libreria.LogicaAplicacion.CasosUso.CUUsuario;
 using Libreria.LogicaAplicacion.ICasosUso.ICUEquipo;
+using Libreria.LogicaAplicacion.ICasosUso.ICUMetodoPago;
+using Libreria.LogicaAplicacion.ICasosUso.ICUPagoRegistrado;
 using Libreria.LogicaAplicacion.ICasosUso.ICURol;
 using Libreria.LogicaAplicacion.ICasosUso.ICUTipoGasto;
 using Libreria.LogicaAplicacion.ICasosUso.ICUUsuario;
@@ -48,7 +52,9 @@ builder.Services.AddScoped<ICUAltaRol, CUAltaRol>();
 builder.Services.AddScoped<ICUObtenerRoles, CUObtenerRoles>();
 builder.Services.AddScoped<ICUAltaEquipo, CUAltaEquipo>();
 builder.Services.AddScoped<ICUObtenerEquipos, CUObtenerEquipos>();
-
+builder.Services.AddScoped<ICUAltaMetodoPago, CUAltaMetodoPago>();
+builder.Services.AddScoped<ICUObtenerMetodos, CUObtenerMetodos>();
+builder.Services.AddScoped<ICUAltaPago, CUAltaPago>();
 
 builder.Services.AddSession();
 var app = builder.Build();

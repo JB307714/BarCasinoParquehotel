@@ -10,5 +10,9 @@ namespace Libreria.LogicaNegocio.InterfacesRepositorios
     public interface IRepoMetodoPago
     {
         void Add(MetodoPago metodoPago);
+        
+        List<MetodoPago> FindAll();
+        
+        MetodoPago FindById(int id);
     }
 }

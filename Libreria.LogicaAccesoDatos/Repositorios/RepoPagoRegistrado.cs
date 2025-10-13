@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Libreria.LogicaNegocio.Entidades;
 
 namespace Libreria.LogicaAccesoDatos.Repositorios
 {
@@ -13,6 +14,12 @@ namespace Libreria.LogicaAccesoDatos.Repositorios
         public RepoPagoRegistrado(AplicationDBContext context)
         {
             _context = context;
+        }
+
+        public void Add(PagoRegistrado registro)
+        {
+            _context.PagosRegistrados.Add(registro);
+            _context.SaveChanges();
         }
     }
 }

@@ -7,10 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="DTOs\MetodoPagoDTO\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\Libreria.LogicaAccesoDatos\Libreria.LogicaAccesoDatos.csproj" />
     <ProjectReference Include="..\Libreria.LogicaNegocio\Libreria.LogicaNegocio.csproj" />
     <ProjectReference Include="..\Utilidades\Utilidades.csproj" />
