@@ -35,15 +35,19 @@ namespace Libreria.LogicaAccesoDatos.Repositorios
             _context.SaveChanges();
         }
 
-        public Equipo GetById(int id)
+        public Equipo FindById(int id)
         {
             return _context.Equipos.FirstOrDefault(e => e.Id == id);
-        }   
+        }
 
-        public List<Equipo> GetAll()
+        public List<Equipo> FindAll()
         {
             return _context.Equipos.ToList();
         }
+
+       
+
+        
 
     }
 }

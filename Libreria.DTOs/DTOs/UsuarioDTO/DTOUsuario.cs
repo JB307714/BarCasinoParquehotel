@@ -17,6 +17,8 @@ namespace Libreria.DTOs.DTOs.UsuarioDTO
         
         public string Email { get; set; }
         
+        public string Equipo { get; set; }
+        
         public string Rol { get; set; }
 
        

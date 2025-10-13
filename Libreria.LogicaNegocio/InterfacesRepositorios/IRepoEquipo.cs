@@ -12,7 +12,7 @@ namespace Libreria.LogicaNegocio.InterfacesRepositorios
         void Add(Equipo nuevo);
         void Remove(Equipo equipo);
         void Update(Equipo equipo);
-        Equipo GetById(int id);
-        List<Equipo> GetAll();
+        Equipo FindById(int id);
+        List<Equipo> FindAll();
     }
 }

@@ -47,7 +47,7 @@ builder.Services.AddScoped<ICUEliminarGasto, CUEliminarGasto>();
 builder.Services.AddScoped<ICUAltaRol, CUAltaRol>();
 builder.Services.AddScoped<ICUObtenerRoles, CUObtenerRoles>();
 builder.Services.AddScoped<ICUAltaEquipo, CUAltaEquipo>();
-
+builder.Services.AddScoped<ICUObtenerEquipos, CUObtenerEquipos>();
 
 
 

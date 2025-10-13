@@ -17,14 +17,17 @@ namespace Libreria.LogicaAplicacion.CasosUso.CUUsuario
         private IRepoUsuario _repoUsuario;
         private IRepoRol _repoRol;
         private IRepoAuditoria _repoAuditoria;
+        private IRepoEquipo _repoEquipo;
 
         public CUAltaUsuario(IRepoUsuario repoUsuario
                             ,IRepoAuditoria repoAuditoria
-                            ,IRepoRol repoRol)
+                            ,IRepoRol repoRol
+                            ,IRepoEquipo repoEquipo)
         {
             _repoUsuario = repoUsuario;
             _repoAuditoria = repoAuditoria;
             _repoRol = repoRol;
+            _repoEquipo = repoEquipo;
         }
         
 
@@ -33,10 +36,12 @@ namespace Libreria.LogicaAplicacion.CasosUso.CUUsuario
             try
             {
                 Rol RoldelAutor = _repoRol.FindById(nuevo.idRol);
+                Equipo EquipoUsuario = _repoEquipo.FindById(nuevo.IdEquipo);
                 
                 
                 Usuario u = MapperUsuario.FromDTOAltaUsuarioTOUsuario(nuevo);
                 u.rol = RoldelAutor;
+                u.Equipo = EquipoUsuario;
                 _repoUsuario.Add(u);
                 
                 

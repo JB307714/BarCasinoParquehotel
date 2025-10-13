@@ -1,5 +1,6 @@
 ﻿using Libreria.DTOs.DTOs.TipoGastoDTO;
 using Libreria.DTOs.DTOs.UsuarioDTO;
+using Libreria.LogicaAplicacion.ICasosUso.ICUEquipo;
 using Libreria.LogicaAplicacion.ICasosUso.ICURol;
 using Libreria.LogicaAplicacion.ICasosUso.ICUUsuario;
 using Microsoft.AspNetCore.Mvc;
@@ -11,12 +12,14 @@ namespace Libreria.WebApp.Controllers
         private ICUAltaUsaurio _CUAltaUsuario;
         private ICUListarUsuarios _CUListarUsuarios;
         private ICUObtenerRoles  _CUObtenerRoles;
+        private ICUObtenerEquipos   _CUObtenerEquipos;
 
-        public UsuarioController(ICUAltaUsaurio CUAltaUsuario, ICUListarUsuarios CUListarUsuarios, ICUObtenerRoles CUObtenerRoles)
+        public UsuarioController(ICUAltaUsaurio CUAltaUsuario, ICUListarUsuarios CUListarUsuarios, ICUObtenerRoles CUObtenerRoles, ICUObtenerEquipos CUObtenerEquipos)
         {
             _CUAltaUsuario = CUAltaUsuario;
             _CUListarUsuarios = CUListarUsuarios;
             _CUObtenerRoles = CUObtenerRoles;
+            _CUObtenerEquipos = CUObtenerEquipos;
         }
 
         public IActionResult Index()
@@ -28,6 +31,7 @@ namespace Libreria.WebApp.Controllers
         {
             var dto = new DTOAltaUsuario();
             dto.Rol = _CUObtenerRoles.ObtenerRoles();
+            dto.Equipos = _CUObtenerEquipos.ObtenerEquipos();
             return View(dto);
             
             
@@ -50,6 +54,7 @@ namespace Libreria.WebApp.Controllers
             }
             DTOAltaUsuario dto = new DTOAltaUsuario();
             dto.Rol = _CUObtenerRoles.ObtenerRoles();
+            dto.Equipos = _CUObtenerEquipos.ObtenerEquipos();
             return View(dto);
         }
     }

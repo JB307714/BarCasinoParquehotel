@@ -40,6 +40,7 @@ namespace Libreria.DTOs.Mappers
             dto.Apellido = usuario.Apellido;
             dto.Email = usuario.Email;
             dto.Rol = usuario.rol.ToString();
+            dto.Equipo = usuario.Equipo.ToString();
             dto.Contrasena = usuario.Contrasena;
             
             return dto;
