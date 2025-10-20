@@ -14,6 +14,9 @@ public class MapperPagoRegistrado
             pagoUnico.descripcion = dtoAltaPago.descripcion;
             pagoUnico.Monto = dtoAltaPago.Monto;
             pagoUnico.IdUsuario = dtoAltaPago.IdUsuario;
+            pagoUnico.IdTipoPago = dtoAltaPago.IdTipoGasto;
+            pagoUnico.IdMetodoPago = dtoAltaPago.IdMetodoPago;
+            
             
             pagoUnico.FechaPago = dtoAltaPago.FechaPago;
             pagoUnico.NroRecibo = dtoAltaPago.NroRecibo;
@@ -26,6 +29,9 @@ public class MapperPagoRegistrado
             pagoRecurrente.descripcion = dtoAltaPago.descripcion;
             pagoRecurrente.Monto = dtoAltaPago.Monto;
             pagoRecurrente.IdUsuario = dtoAltaPago.IdUsuario;
+            pagoRecurrente.IdTipoPago = dtoAltaPago.IdTipoGasto;
+            pagoRecurrente.IdMetodoPago = dtoAltaPago.IdMetodoPago;
+            
             
             pagoRecurrente.FechaInicio = dtoAltaPago.FechaInicio;
             pagoRecurrente.FechaFin = dtoAltaPago.FechaFin;
@@ -41,11 +47,12 @@ public class MapperPagoRegistrado
     {
         DTOPagoRegistrado dto = new DTOPagoRegistrado();
         dto.Id = pagoRegistrado.Id;
-        dto.MetodoPago = pagoRegistrado.MetodoPagos.ToString();
+        dto.MetodoPago = pagoRegistrado.MetodoPagos?.Nombre;
+        
         dto.descripcion = pagoRegistrado.descripcion;
         dto.Monto = pagoRegistrado.Monto;
         dto.Usuario = pagoRegistrado.IdUsuario.ToString();
-        dto.TipoGasto = pagoRegistrado.TipoGasto.ToString();
+        dto.TipoGasto = pagoRegistrado.TipoGasto?.Nombre;
         
         
         return dto;

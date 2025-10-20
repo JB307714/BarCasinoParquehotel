@@ -9,6 +9,8 @@ using System.Linq;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
+using Libreria.LogicaNegocio.CustomExceptions.CECompartidos;
+using Libreria.LogicaNegocio.CustomExceptions.CEUusario;
 
 namespace Libreria.LogicaAplicacion.CasosUso.CUUsuario
 {
@@ -35,6 +37,17 @@ namespace Libreria.LogicaAplicacion.CasosUso.CUUsuario
         {
             try
             {
+                if (nuevo.Apellido == null)
+                {
+                    throw new ApellidoVacioException("El Apellido no puede ser nulo");
+                }
+
+                if (nuevo.Nombre == null)
+                {
+                    throw new NombreVacioException("El Nombre no puede ser nulo");
+                }
+
+
                 Rol RoldelAutor = _repoRol.FindById(nuevo.idRol);
                 Equipo EquipoUsuario = _repoEquipo.FindById(nuevo.IdEquipo);
                 
@@ -42,17 +55,26 @@ namespace Libreria.LogicaAplicacion.CasosUso.CUUsuario
                 Usuario u = MapperUsuario.FromDTOAltaUsuarioTOUsuario(nuevo);
                 u.rol = RoldelAutor;
                 u.Equipo = EquipoUsuario;
+                                                                                                 
+                                                                                                 
                 _repoUsuario.Add(u);
-                
-                
                 Auditoria aud = new Auditoria();
                 aud.Accion = "AltaUsuario Correcta";
                 aud.Entidad = "Usuario";
-                aud.EntidadId  = u.Id;
-                aud.Observaciones= JsonSerializer.Serialize(nuevo);
+                aud.EntidadId = u.Id;
+                aud.Observaciones = JsonSerializer.Serialize(nuevo);
                 _repoAuditoria.Add(aud);
+                
+                
 
 
+                
+
+
+            }
+            catch (DatosInvalidosException e)
+            {
+                throw new DatosInvalidosException(e.Message);
             }
             catch (Exception e)
             {

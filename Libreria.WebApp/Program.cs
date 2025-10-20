@@ -29,8 +29,7 @@ builder.Services.AddControllersWithViews();
 // Inyectar los repositorios en el contenedor de servicios
 builder.Services.AddScoped<IRepoEquipo, RepoEquipo>();
 builder.Services.AddScoped<IRepoMetodoPago, RepoMetodoPago>();
-builder.Services.AddScoped<IRepoPagoRecurrente, RepoPagoRecurrente>();
-builder.Services.AddScoped<IRepoPagoUnico, RepoPagoUnico>();
+
 builder.Services.AddScoped<IRepoPagoRegistrado, RepoPagoRegistrado>();
 builder.Services.AddScoped<IRepoTipoGasto, RepoTipoGasto>();
 builder.Services.AddScoped<IRepoUsuario, RepoUsuario>();
@@ -55,8 +54,15 @@ builder.Services.AddScoped<ICUObtenerEquipos, CUObtenerEquipos>();
 builder.Services.AddScoped<ICUAltaMetodoPago, CUAltaMetodoPago>();
 builder.Services.AddScoped<ICUObtenerMetodos, CUObtenerMetodos>();
 builder.Services.AddScoped<ICUAltaPago, CUAltaPago>();
+builder.Services.AddScoped<ICUListarPagosMensuales, CUListarPagosMensuales>();
+builder.Services.AddScoped<ICUObtenerUsauriosConPago, CUObtenerUsuariosConPago>();
 
-builder.Services.AddSession();
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -70,8 +76,10 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
-app.UseRouting();
+// 👇 La sesión debe ir antes del routing
 app.UseSession();
+
+app.UseRouting();
 app.UseAuthorization();
 
 app.MapControllerRoute(

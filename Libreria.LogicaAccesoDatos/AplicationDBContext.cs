@@ -29,6 +29,31 @@ namespace Libreria.LogicaAccesoDatos
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+            
+            modelBuilder.Entity<PagoRegistrado>()
+                .HasDiscriminator<string>("TipoPago")
+                .HasValue<PagoUnico>("Unico")
+                .HasValue<PagoRecurrente>("Recurrente");
+
+            modelBuilder.Entity<PagoRegistrado>()
+                .HasOne(p => p.Usuario)
+                .WithMany(u => u.PagosRegistrados)
+                .HasForeignKey(p => p.IdUsuario)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<PagoRegistrado>()
+                .HasOne(p => p.TipoGasto)
+                .WithMany(t => t.PagosRegistrados)
+                .HasForeignKey(p => p.IdTipoPago)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<PagoRegistrado>()
+                .HasOne(p => p.MetodoPagos)
+                .WithMany(m => m.PagosRegistrados)
+                .HasForeignKey(p => p.IdMetodoPago)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<PagoRegistrado>().Ignore(p => p.SaldoPendiente);
         }
 
     }

@@ -1,4 +1,5 @@
 using Libreria.LogicaAplicacion.ICasosUso.ICUTipoGasto;
+using Libreria.LogicaNegocio.CustomExceptions.CETipoGasto;
 using Libreria.LogicaNegocio.Entidades;
 using Libreria.LogicaNegocio.InterfacesRepositorios;
 
@@ -17,13 +18,27 @@ public class CUEliminarGasto : ICUEliminarGasto
     }
     public void EliminarGasto(int id)
     {
+        TipoGasto tipoGasto = _repoTipoGasto.FindByID(id);
+
+        if (tipoGasto.Activo == false)
+        {
+            _repoTipoGasto.Remove(id);
+                            Auditoria aud = new Auditoria();
+                            aud.Entidad = "TipoGasto";
+                            aud.EntidadId = id;
+                            aud.Accion = "ELiminada Correctamente";
+                            aud.Observaciones = "";
+                            _repoAuditoria.Add(aud);
+        }
+        else
+        {
+            throw new TipoDeGastoActivoException("El TipoGasto ya existe");
+        }
         
-        _repoTipoGasto.Remove(id);
-        Auditoria aud = new Auditoria();
-        aud.Entidad = "TipoGasto";
-        aud.EntidadId = id;
-        aud.Accion = "ELiminada Correctamente";
-        aud.Observaciones = "";
-        _repoAuditoria.Add(aud);
+            
+        
+        
+        
+        
     }
 }

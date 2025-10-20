@@ -18,7 +18,13 @@ namespace Libreria.LogicaAccesoDatos.Repositorios
         }
 
         public void Add(Usuario nuevo) 
-        { 
+        {
+            
+            
+                
+            
+                
+            
            _context.Usuarios.Add(nuevo);
               _context.SaveChanges();
                

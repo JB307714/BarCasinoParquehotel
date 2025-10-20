@@ -1,6 +1,8 @@
 using Libreria.DTOs.DTOs.RolDTO;
 using Libreria.DTOs.Mappers;
 using Libreria.LogicaAplicacion.ICasosUso.ICURol;
+using Libreria.LogicaNegocio.CustomExceptions.CECompartidos;
+using Libreria.LogicaNegocio.CustomExceptions.CEUusario;
 using Libreria.LogicaNegocio.Entidades;
 using Libreria.LogicaNegocio.InterfacesRepositorios;
 
@@ -21,17 +23,29 @@ public class CUAltaRol: ICUAltaRol
     {
         try
         {
-
-            Rol r = MapperRol.FromDTOAltaTipoGastoTOTipoGasto(nuevito);
-            int idInsertadoRol = _repoRol.Add(r);
-            Auditoria aud = new Auditoria();
-            aud.Entidad = "Rol";
-            aud.EntidadId  = idInsertadoRol;
+            if (nuevito.Nombre == null)
+            {
+                throw new NombreVacioException("El nombre no puede estar vacio");
+            }
+            else
+            {
+                Rol r = MapperRol.FromDTOAltaTipoGastoTOTipoGasto(nuevito);
+                            int idInsertadoRol = _repoRol.Add(r);
+                            Auditoria aud = new Auditoria();
+                            aud.Entidad = "Rol";
+                            aud.EntidadId = idInsertadoRol;
                 
-            aud.Accion = "Alta Correcta";
-            aud.Observaciones = "Se ha guardado correctamente el rol.";
-            _repoAuditoria.Add(aud);
+                            aud.Accion = "Alta Correcta";
+                            aud.Observaciones = "Se ha guardado correctamente el rol.";
+                            _repoAuditoria.Add(aud);
+            }
 
+            
+
+        }
+        catch (DatosInvalidosException e)
+        {
+            throw new DatosInvalidosException(e.Message);
         }
         catch (Exception e)
         {

@@ -11,7 +11,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Controllers\" />
+    <ProjectReference Include="..\Libreria.LogicaAccesoDatos\Libreria.LogicaAccesoDatos.csproj" />
+    <ProjectReference Include="..\Libreria.LogicaAolicacion\Libreria.LogicaAplicacion.csproj" />
   </ItemGroup>
 
 </Project>

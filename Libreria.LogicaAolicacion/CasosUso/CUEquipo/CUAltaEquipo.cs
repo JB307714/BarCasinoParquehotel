@@ -2,6 +2,7 @@ using System.Text.Json;
 using Libreria.DTOs.DTOs.EquipoDTO;
 using Libreria.DTOs.Mappers;
 using Libreria.LogicaAplicacion.ICasosUso.ICUEquipo;
+using Libreria.LogicaNegocio.CustomExceptions.CECompartidos;
 using Libreria.LogicaNegocio.Entidades;
 using Libreria.LogicaNegocio.InterfacesRepositorios;
 
@@ -28,12 +29,16 @@ public class CUAltaEquipo: ICUAltaEquipo
             Auditoria aud = new Auditoria();
             aud.Entidad = "Equipo";
             aud.EntidadId = e.Id;
-                
+
             aud.Accion = "Alta Correcta";
             aud.Observaciones = JsonSerializer.Serialize(e);
             _repoAuditoria.Add(aud);
-            
 
+
+        }
+        catch (DatosInvalidosException e)
+        {
+            throw new DatosInvalidosException();
         }
         catch (Exception e)
         {

@@ -5,6 +5,13 @@ namespace Libreria.WebApp.Filtros;
 
 public class LogueadoAuthorize:ActionFilterAttribute
 {
+    
+    private readonly string _rol;
+
+    public LogueadoAuthorize(string rol = null)
+    {
+        _rol = rol;
+    }
     public override void OnActionExecuting(ActionExecutingContext context)
     {
 
@@ -16,7 +23,7 @@ public class LogueadoAuthorize:ActionFilterAttribute
             context.Result = new RedirectToActionResult("Login", "Auth", null);
 
         }
-
+        
 
 
         base.OnActionExecuting(context);

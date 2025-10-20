@@ -4,11 +4,13 @@ using Libreria.LogicaAplicacion.ICasosUso.ICUEquipo;
 using Libreria.LogicaAplicacion.ICasosUso.ICURol;
 using Libreria.LogicaAplicacion.ICasosUso.ICUUsuario;
 using Libreria.WebApp.Filtros;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Libreria.WebApp.Controllers
 {
    
+    //[LogueadoAuthorize("Gerente")]
     public class UsuarioController : Controller
     {
         private ICUAltaUsaurio _CUAltaUsuario;
@@ -48,7 +50,7 @@ namespace Libreria.WebApp.Controllers
             {
                 _CUAltaUsuario.AltaUsuario(nuevo);
                 
-                ViewBag.Message = "Usuario creado con exito";
+                ViewBag.Message = "Usuario creado con exito"+ $"{nuevo.Email} ";
 
             }
             catch (Exception e)

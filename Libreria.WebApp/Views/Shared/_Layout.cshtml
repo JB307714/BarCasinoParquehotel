@@ -30,25 +30,56 @@
                         </li>
                         @if (logueadoEmail == null)
                         {
-                            //No hay nadie logueado.
-                            //Aca van los botones para el deslogueado
-                           
-
-              
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Auth" asp-action="Login">Login</a>
+                            </li>
 
                         }
                         else
                         {
                             @if (logueadoRoles.Contains("Administrador"))
                             {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="TipoGasto" asp-action="Index">Index</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="TipoGasto" asp-action="Create">Create</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="TipoGasto" asp-action="Edit">Edit</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="TipoGasto" asp-action="Delete">Delete</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Usuario" asp-action="Create">Create</a>
+                                </li>
                                 
-                            }
+                                
+                                
+                                }
                             else if (logueadoRoles.Contains("Empleado"))
                             {
-                                //Aca van los botones solo para el Empleado
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Pago" asp-action="Create">Create</a>
+                                </li>
+                                
+                                
 
+                            }else if (logueadoRoles.Contains("Gerente"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Pago" asp-action="UsuariosConPago">Buscar</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Pago" asp-action="Mensual">Ver Pagos</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Usuario" asp-action="Create">Create</a>
+                                </li>
                             }
                             
+                           
 
                         }
 

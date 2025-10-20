@@ -2,6 +2,7 @@ using Libreria.DTOs.DTOs.EquipoDTO;
 using Libreria.DTOs.DTOs.RolDTO;
 using Libreria.LogicaAplicacion.CasosUso.CUEquipo;
 using Libreria.LogicaAplicacion.ICasosUso.ICUEquipo;
+using Libreria.LogicaNegocio.CustomExceptions.CECompartidos;
 using Libreria.WebApp.Filtros;
 using Microsoft.AspNetCore.Mvc;
 using Index = Microsoft.EntityFrameworkCore.Metadata.Internal.Index;
@@ -9,6 +10,7 @@ using Index = Microsoft.EntityFrameworkCore.Metadata.Internal.Index;
 namespace Libreria.WebApp.Controllers;
 
 
+//[LogueadoAuthorize]
 public class EquipoController : Controller
 {
     private ICUAltaEquipo _cuAltaEquipo;
@@ -37,6 +39,10 @@ public class EquipoController : Controller
             _cuAltaEquipo.AltaEquipo(nuevo);
             ViewBag.message = "Alta correctamente";
 
+        }
+        catch (DatosInvalidosException e)
+        {
+            ViewBag.msg = "Los datos no son validos";
         }
         catch (Exception e)
         {

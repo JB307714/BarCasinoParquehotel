@@ -10,5 +10,6 @@ namespace Libreria.LogicaNegocio.Entidades
     {
         public DateTime FechaPago { get; set; }
         public string NroRecibo { get; set; }
+        
     }
 }

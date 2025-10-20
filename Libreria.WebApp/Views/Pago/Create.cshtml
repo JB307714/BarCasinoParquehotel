@@ -39,12 +39,12 @@
     </div>
 
     <div class="form-group">
-        <label asp-for="idTipoGasto">Tipo de Gasto</label>
-        <select asp-for="idTipoGasto" class="form-control"
+        <label asp-for="IdTipoGasto">Tipo de Gasto</label>
+        <select asp-for="IdTipoGasto" class="form-control"
                 asp-items="@(new SelectList(Model.TipoGastos, "Id", "Nombre"))">
             <option value="">Seleccione un tipo de gasto</option>
         </select>
-        <span asp-validation-for="idTipoGasto" class="text-danger"></span>
+        <span asp-validation-for="IdTipoGasto" class="text-danger"></span>
     </div>
 
     <!-- Campos solo para Pago Único -->

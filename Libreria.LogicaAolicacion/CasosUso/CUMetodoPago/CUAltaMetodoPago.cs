@@ -2,6 +2,8 @@ using System.Text.Json;
 using Libreria.DTOs.DTOs.MetodoPagoDTO;
 using Libreria.DTOs.Mappers;
 using Libreria.LogicaAplicacion.ICasosUso.ICUMetodoPago;
+using Libreria.LogicaNegocio.CustomExceptions.CECompartidos;
+using Libreria.LogicaNegocio.CustomExceptions.CEUusario;
 using Libreria.LogicaNegocio.Entidades;
 using Libreria.LogicaNegocio.InterfacesRepositorios;
 
@@ -22,17 +24,25 @@ public class CUAltaMetodoPago : ICUAltaMetodoPago
     {
         try
         {
+            if (dto.Nombre == null)
+            {
+                throw new NombreVacioException("El Nombre no puede ser vacio");
+            }
             MetodoPago m = MapperMetodoPago.FromDTOAltaMetodoPagoTOMetodoPago(dto);
             _repoMetodoPago.Add(m);
             Auditoria aud = new Auditoria();
             aud.Entidad = "MetodoPago";
             aud.EntidadId = m.Id;
-                
+
             aud.Accion = "Alta Correcta";
             aud.Observaciones = JsonSerializer.Serialize(m);
             _repoAuditoria.Add(aud);
-            
 
+
+        }
+        catch (DatosInvalidosException e)
+        {
+            throw new DatosInvalidosException(e.Message);
         }
         catch (Exception e)
         {

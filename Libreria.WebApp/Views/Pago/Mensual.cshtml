@@ -1,0 +1,66 @@
+@model Libreria.WebApp.Models.PagosMensualesVM
+@{
+    ViewData["Title"] = "Pagos del mes";
+}
+
+<h2 class="mt-2">Pagos del mes</h2>
+
+<form asp-action="Mensual" method="post" class="mt-3">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="row g-3">
+        <div class="col-sm-3">
+            <label asp-for="Año" class="form-label">Año</label>
+            <input asp-for="Año" type="number" class="form-control" min="1" />
+            <span asp-validation-for="Año" class="text-danger"></span>
+        </div>
+        <div class="col-sm-3">
+            <label asp-for="Mes" class="form-label">Mes</label>
+            <input asp-for="Mes" type="number" class="form-control" min="1" max="12" />
+            <span asp-validation-for="Mes" class="text-danger"></span>
+        </div>
+        <div class="col-sm-3 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary">Buscar</button>
+        </div>
+    </div>
+</form>
+
+@if (!string.IsNullOrWhiteSpace(Model?.Mensaje))
+{
+    <div class="alert alert-info mt-3">@Model.Mensaje</div>
+}
+else if (Model?.Resultado != null && Model.Resultado.Any())
+{
+    <div class="table-responsive mt-3">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Usuario</th>
+                    <th>Tipo gasto</th>
+                    <th>Método</th>
+                    <th class="text-end">Monto</th>
+                    <th class="text-end">Saldo pendiente</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model.Resultado)
+                {
+                    <tr>
+                        <td>@p.Usuario</td>
+                        <td>@p.TipoGasto</td>
+                        <td>@p.MetodoPago</td>
+                        <td class="text-end">@p.Monto.ToString("0.##")</td>
+                        <td class="text-end">@p.SaldoPendiente.ToString("0.##")</td>
+                        <td>@p.descripcion</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@section Scripts {
+    <partial name="~/Views/Shared/_ValidationScriptsPartial.cshtml" />
+}

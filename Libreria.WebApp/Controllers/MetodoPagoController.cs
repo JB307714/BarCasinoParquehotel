@@ -1,9 +1,12 @@
 using Libreria.DTOs.DTOs.MetodoPagoDTO;
 using Libreria.LogicaAplicacion.ICasosUso.ICUMetodoPago;
+using Libreria.WebApp.Filtros;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Libreria.WebApp.Controllers;
 
+
+[LogueadoAuthorize]
 public class MetodoPagoController : Controller
 {
     private ICUAltaMetodoPago  _CUMetodoPago;

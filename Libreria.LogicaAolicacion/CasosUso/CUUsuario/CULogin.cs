@@ -2,6 +2,7 @@ using Libreria.DTOs.DTOs.DTOsLogin;
 using Libreria.DTOs.DTOs.UsuarioDTO;
 using Libreria.DTOs.Mappers;
 using Libreria.LogicaAplicacion.ICasosUso.ICUUsuario;
+using Libreria.LogicaNegocio.CustomExceptions.CECompartidos;
 using Libreria.LogicaNegocio.Entidades;
 using Libreria.LogicaNegocio.InterfacesRepositorios;
 
@@ -9,7 +10,7 @@ namespace Libreria.LogicaAplicacion.CasosUso.CUUsuario;
 
 public class CULogin:ICULogin
 {
-    private IRepoUsuario  _repoUsuario;
+     IRepoUsuario  _repoUsuario;
 
     public CULogin(IRepoUsuario repoUsuario)
     {
@@ -28,6 +29,6 @@ public class CULogin:ICULogin
                 
             }
         }
-        return null;
+        throw new DatosInvalidosException();
     }
 }

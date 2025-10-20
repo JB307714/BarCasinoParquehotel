@@ -1,11 +1,14 @@
 ﻿using Libreria.DTOs.DTOs.TipoGastoDTO;
 using Libreria.LogicaAplicacion.ICasosUso.ICUTipoGasto;
+using Libreria.LogicaNegocio.CustomExceptions.CECompartidos;
+using Libreria.LogicaNegocio.Entidades;
 using Libreria.WebApp.Filtros;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Libreria.WebApp.Controllers
 {
    
+    [LogueadoAuthorize]
 
     public class TipoGastoController : Controller
     {
@@ -25,7 +28,7 @@ namespace Libreria.WebApp.Controllers
            
         }
         
-        
+       
         public IActionResult Index()
         {
             return View(_CUListarGastos.TipoGastos());
@@ -40,15 +43,21 @@ namespace Libreria.WebApp.Controllers
         [HttpPost]
         public IActionResult Create(DTOAltaTipoGasto nuevo)
         {
-            try{
+            try
+            {
                 _CUAltaTipoGasto.AltaTipoGasto(nuevo);
                 ViewBag.Message = "Tipo de gasto creado con exito";
 
+            }
+            catch (DatosInvalidosException e)
+            {
+                ViewBag.msg = "Los datos no son validos";
             }
             catch (Exception e)
             {
                 ViewBag.Message = "Error al crear el tipo de gasto: " + e.Message;
             }
+
             return View();
         }
 
@@ -97,5 +106,6 @@ namespace Libreria.WebApp.Controllers
             _CUEliminarGasto.EliminarGasto(dto.Id);
             return RedirectToAction("Index", "TipoGasto");
         }
+        
     }
 }

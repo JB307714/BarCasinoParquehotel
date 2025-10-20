@@ -13,7 +13,7 @@ public class DTOAltaPago
     public decimal Monto { get; set; }
     public int IdUsuario { get; set; }
     public List<DTOTipoGasto>  TipoGastos { get; set; }
-    public int idTipoGasto { get; set; }
+    public int IdTipoGasto { get; set; }
     
     //UNICAMENTE PARA PAGO UNICO 
     public DateTime FechaPago { get; set; }

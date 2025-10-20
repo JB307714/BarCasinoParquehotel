@@ -10,5 +10,12 @@ namespace Libreria.LogicaNegocio.InterfacesRepositorios
     public interface IRepoPagoRegistrado
     {
         void Add(PagoRegistrado registro);
+        
+        List<PagoRegistrado> ObtenerTodosMes(int Año, int Mes);
+        
+  
+        List<PagoRegistrado> ObtenerUsuariosConPagos(decimal valorPago);
+        
+        PagoRegistrado FindById(int id);
     }
 }

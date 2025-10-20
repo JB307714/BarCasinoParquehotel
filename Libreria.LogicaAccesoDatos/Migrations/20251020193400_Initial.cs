@@ -6,11 +6,29 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Libreria.LogicaAccesoDatos.Migrations
 {
     /// <inheritdoc />
-    public partial class MigracionInicial : Migration
+    public partial class Initial : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.CreateTable(
+                name: "Auditorias",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    FechaHora = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    Accion = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Entidad = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Usuario = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    EntidadId = table.Column<int>(type: "int", nullable: true),
+                    Observaciones = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Auditorias", x => x.Id);
+                });
+
             migrationBuilder.CreateTable(
                 name: "Equipos",
                 columns: table => new
@@ -38,20 +56,6 @@ namespace Libreria.LogicaAccesoDatos.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "NombreCompletoVO",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    Nombre = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Apellido = table.Column<string>(type: "nvarchar(max)", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_NombreCompletoVO", x => x.Id);
-                });
-
-            migrationBuilder.CreateTable(
                 name: "Roles",
                 columns: table => new
                 {
@@ -71,7 +75,8 @@ namespace Libreria.LogicaAccesoDatos.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Nombre = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Descripcion = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    Descripcion = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Activo = table.Column<bool>(type: "bit", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -84,9 +89,12 @@ namespace Libreria.LogicaAccesoDatos.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    NombreCompletoId = table.Column<int>(type: "int", nullable: false),
+                    Email = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Contrasena = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    EquipoId = table.Column<int>(type: "int", nullable: false)
+                    rolId = table.Column<int>(type: "int", nullable: false),
+                    EquipoId = table.Column<int>(type: "int", nullable: true),
+                    NombreCompleto_Apellido = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    NombreCompleto_Nombre = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -95,12 +103,11 @@ namespace Libreria.LogicaAccesoDatos.Migrations
                         name: "FK_Usuarios_Equipos_EquipoId",
                         column: x => x.EquipoId,
                         principalTable: "Equipos",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumn: "Id");
                     table.ForeignKey(
-                        name: "FK_Usuarios_NombreCompletoVO_NombreCompletoId",
-                        column: x => x.NombreCompletoId,
-                        principalTable: "NombreCompletoVO",
+                        name: "FK_Usuarios_Roles_rolId",
+                        column: x => x.rolId,
+                        principalTable: "Roles",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -111,13 +118,12 @@ namespace Libreria.LogicaAccesoDatos.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    MetodoPago = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     descripcion = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Monto = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
-                    UsuarioId = table.Column<int>(type: "int", nullable: false),
-                    TipoGastoId = table.Column<int>(type: "int", nullable: false),
-                    MetodoPagosId = table.Column<int>(type: "int", nullable: false),
-                    Discriminator = table.Column<string>(type: "nvarchar(21)", maxLength: 21, nullable: false),
+                    IdUsuario = table.Column<int>(type: "int", nullable: false),
+                    IdTipoPago = table.Column<int>(type: "int", nullable: false),
+                    IdMetodoPago = table.Column<int>(type: "int", nullable: false),
+                    TipoPago = table.Column<string>(type: "nvarchar(21)", maxLength: 21, nullable: false),
                     FechaInicio = table.Column<DateTime>(type: "datetime2", nullable: true),
                     FechaFin = table.Column<DateTime>(type: "datetime2", nullable: true),
                     ProximoPago = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -128,68 +134,39 @@ namespace Libreria.LogicaAccesoDatos.Migrations
                 {
                     table.PrimaryKey("PK_PagosRegistrados", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_PagosRegistrados_MetodoPagos_MetodoPagosId",
-                        column: x => x.MetodoPagosId,
+                        name: "FK_PagosRegistrados_MetodoPagos_IdMetodoPago",
+                        column: x => x.IdMetodoPago,
                         principalTable: "MetodoPagos",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "FK_PagosRegistrados_TipoGastos_TipoGastoId",
-                        column: x => x.TipoGastoId,
+                        name: "FK_PagosRegistrados_TipoGastos_IdTipoPago",
+                        column: x => x.IdTipoPago,
                         principalTable: "TipoGastos",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "FK_PagosRegistrados_Usuarios_UsuarioId",
-                        column: x => x.UsuarioId,
+                        name: "FK_PagosRegistrados_Usuarios_IdUsuario",
+                        column: x => x.IdUsuario,
                         principalTable: "Usuarios",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "RolUsuario",
-                columns: table => new
-                {
-                    RolesId = table.Column<int>(type: "int", nullable: false),
-                    UsuariosId = table.Column<int>(type: "int", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_RolUsuario", x => new { x.RolesId, x.UsuariosId });
-                    table.ForeignKey(
-                        name: "FK_RolUsuario_Roles_RolesId",
-                        column: x => x.RolesId,
-                        principalTable: "Roles",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_RolUsuario_Usuarios_UsuariosId",
-                        column: x => x.UsuariosId,
-                        principalTable: "Usuarios",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_PagosRegistrados_MetodoPagosId",
+                name: "IX_PagosRegistrados_IdMetodoPago",
                 table: "PagosRegistrados",
-                column: "MetodoPagosId");
+                column: "IdMetodoPago");
 
             migrationBuilder.CreateIndex(
-                name: "IX_PagosRegistrados_TipoGastoId",
+                name: "IX_PagosRegistrados_IdTipoPago",
                 table: "PagosRegistrados",
-                column: "TipoGastoId");
+                column: "IdTipoPago");
 
             migrationBuilder.CreateIndex(
-                name: "IX_PagosRegistrados_UsuarioId",
+                name: "IX_PagosRegistrados_IdUsuario",
                 table: "PagosRegistrados",
-                column: "UsuarioId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_RolUsuario_UsuariosId",
-                table: "RolUsuario",
-                column: "UsuariosId");
+                column: "IdUsuario");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Usuarios_EquipoId",
@@ -197,19 +174,19 @@ namespace Libreria.LogicaAccesoDatos.Migrations
                 column: "EquipoId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Usuarios_NombreCompletoId",
+                name: "IX_Usuarios_rolId",
                 table: "Usuarios",
-                column: "NombreCompletoId");
+                column: "rolId");
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "PagosRegistrados");
+                name: "Auditorias");
 
             migrationBuilder.DropTable(
-                name: "RolUsuario");
+                name: "PagosRegistrados");
 
             migrationBuilder.DropTable(
                 name: "MetodoPagos");
@@ -218,16 +195,13 @@ namespace Libreria.LogicaAccesoDatos.Migrations
                 name: "TipoGastos");
 
             migrationBuilder.DropTable(
-                name: "Roles");
-
-            migrationBuilder.DropTable(
                 name: "Usuarios");
 
             migrationBuilder.DropTable(
                 name: "Equipos");
 
             migrationBuilder.DropTable(
-                name: "NombreCompletoVO");
+                name: "Roles");
         }
     }
 }
